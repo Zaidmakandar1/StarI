@@ -19,6 +19,9 @@ package com.example.inventory
 import android.app.Application
 import com.example.inventory.data.AppContainer
 import com.example.inventory.data.AppDataContainer
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class InventoryApplication : Application() {
 
@@ -30,5 +33,11 @@ class InventoryApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppDataContainer(this)
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                container.productsRepository.seedProductsIfEmpty()
+            } catch (_: Exception) {
+            }
+        }
     }
 }

@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--fontSans);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --shadow-x: var(--shadow-x);
+  --shadow-y: var(--shadow-y);
+  --shadow-blur: var(--shadow-blur);
+  --shadow-spread: var(--shadow-spread);
+  --shadow-color: var(--shadow-color);
+}
+
+:root {
+  --fontSans: "Inter", sans-serif;
+
+  /* Dark neutral base */
+  --background: #121212;
+  --foreground: #F0F0F0;
+  --card: #1E1E1E;
+  --card-foreground: #F0F0F0;
+  --popover: #1E1E1E;
+  --popover-foreground: #F0F0F0;
+
+  /* Muted blue accent */
+  --primary: #4A7FA5;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #2A2A2A;
+  --secondary-foreground: #C8C8C8;
+
+  --muted: #2A2A2A;
+  --muted-foreground: #888888;
+
+  --accent: #2D4A60;
+  --accent-foreground: #A8C8E0;
+
+  --destructive: #C0392B;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #2E2E2E;
+  --input: #2A2A2A;
+  --ring: #4A7FA5;
+
+  --chart-1: #4A7FA5;
+  --chart-2: #5B9BBF;
+  --chart-3: #3A6F95;
+  --chart-4: #6BADC8;
+  --chart-5: #2D5A7A;
+
+  --radius: 0.75rem;
+
+  --sidebar: #1A1A1A;
+  --sidebar-foreground: #F0F0F0;
+  --sidebar-primary: #4A7FA5;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #2A2A2A;
+  --sidebar-accent-foreground: #C8C8C8;
+  --sidebar-border: #2E2E2E;
+  --sidebar-ring: #4A7FA5;
+
+  --shadow-x: 0px;
+  --shadow-y: 2px;
+  --shadow-blur: 8px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 1;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+
+  /* App-specific extras */
+  --surface: #252525;
+  --surface-border: #333333;
+  --status-confirmed: #2E7D6E;
+  --status-shipped: #5C6E9A;
+  --status-delivered: #4A7FA5;
+  --star-color: #C9A84C;
+  --badge-bg: #2D4A60;
+  --badge-text: #A8C8E0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .shadow-custom {
+    box-shadow: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) var(--shadow-color);
+  }
+
+  .app-container {
+    width: 1440px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    background: var(--background);
+  }
+
+  /* Mobile-app style panel centering */
+  .mobile-panel {
+    width: 390px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--background);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .surface {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+  }
+
+  .status-confirmed {
+    background: var(--status-confirmed);
+  }
+  .status-shipped {
+    background: var(--status-shipped);
+  }
+  .status-delivered {
+    background: var(--status-delivered);
+  }
+  .star-color {
+    color: var(--star-color);
+  }
+  .badge-muted {
+    background: var(--badge-bg);
+    color: var(--badge-text);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
